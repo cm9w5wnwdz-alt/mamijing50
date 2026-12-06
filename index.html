@@ -78,6 +78,9 @@ section::after{content:"";position:absolute;inset:0;pointer-events:none;backgrou
 .ytwrap{width:220px;aspect-ratio:16/9;border:1px solid rgba(201,162,75,.45);background:#000}
 .ytwrap iframe{width:100%;height:100%;display:block}
 @media (max-width:760px){.np{top:calc(70px + env(safe-area-inset-top));bottom:auto;left:16px}.ytwrap{width:200px}}
+html.locked,body.locked{overflow:hidden;height:100%}
+.locked .chapters{opacity:0;pointer-events:none}
+.chapters{transition:opacity .8s}
 /* I prologue */
 #prologue{height:100svh;min-height:560px;padding:0;display:grid;place-items:center;background:#000;text-align:center}
 #prologue .bgimg{position:absolute;inset:0;background:url(img/mask-feathers.jpg) center/cover no-repeat;clip-path:ellipse(0% 0% at 50% 50%);transition:clip-path 1.6s var(--ease)}
@@ -259,7 +262,7 @@ section::after{content:"";position:absolute;inset:0;pointer-events:none;backgrou
 .foot{margin-top:56px;font-size:12px;letter-spacing:.14em;color:rgba(239,232,216,.35)}
 </style>
 </head>
-<body>
+<body class="locked">
 
 <audio id="music" src="music.m4a" loop preload="auto"></audio>
 <button class="sound" id="sound" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sound off</span></button>
@@ -279,7 +282,7 @@ section::after{content:"";position:absolute;inset:0;pointer-events:none;backgrou
       <span id="holdTxt">Press and hold</span>
     </button>
   </div>
-  <a class="skip" href="#her" id="skip">Skip</a>
+  <a class="skip" href="#" id="skip">Skip</a>
   <div class="scrollcue">Scroll ↓</div>
 </section>
 
@@ -449,12 +452,12 @@ const C=402, DUR=2000; let t0=0, raf=0, done=false;
 function step(ts){if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/DUR);prog.style.strokeDashoffset=C*(1-p);if(p>=1){done=true;hold.classList.add('full');if(navigator.vibrate)navigator.vibrate(30);setTimeout(()=>reveal(true),450);return}raf=requestAnimationFrame(step)}
 function start(e){if(done)return;e.preventDefault();primeAudio();t0=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(step)}
 function stop(){if(done)return;cancelAnimationFrame(raf);prog.style.transition='stroke-dashoffset .4s';prog.style.strokeDashoffset=C;setTimeout(()=>prog.style.transition='',400)}
-function reveal(fromHold){done=true;if(!sbtn.dataset.broken)sbtn.hidden=false;if(fromHold===true)playMusic();pro.classList.add('open');const q=document.getElementById('proQ');q.style.opacity=0;setTimeout(()=>{q.textContent="Then you're invited.";q.style.opacity=1},500)}
+function reveal(fromHold){done=true;if(!sbtn.dataset.broken)sbtn.hidden=false;if(fromHold===true)playMusic();pro.classList.add('open');unlockAndGo();const q=document.getElementById('proQ');q.style.opacity=0;setTimeout(()=>{q.textContent="Then you're invited.";q.style.opacity=1},500)}
 hold.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>hold.addEventListener(ev,stop));
 hold.addEventListener('contextmenu',e=>e.preventDefault());
 hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});
 hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
-document.getElementById('skip').addEventListener('click',()=>reveal(false));
+document.getElementById('skip').addEventListener('click',e=>{e.preventDefault();reveal(false)});
 const mtxt=matchMedia('(hover: hover) and (pointer: fine)').matches?'Click and hold':'Press and hold';
 document.getElementById('holdTxt').textContent=mtxt;
 
@@ -464,6 +467,15 @@ function setSound(on){sbtn.classList.toggle('on',on);sbtn.setAttribute('aria-pre
 function playMusic(){music.volume=.6;music.play().then(()=>setSound(true)).catch(()=>setSound(false))}
 sbtn.addEventListener('click',()=>{music.paused?playMusic():(music.pause(),setSound(false))});
 music.addEventListener('error',()=>{sbtn.hidden=true;sbtn.dataset.broken=1});
+
+// always start at the top; after opening, glide to the first page
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+document.documentElement.classList.add('locked');scrollTo(0,0);
+addEventListener('load',()=>scrollTo(0,0));
+function unlockAndGo(){
+  setTimeout(()=>{document.body.classList.remove('locked');document.documentElement.classList.remove('locked');
+    document.getElementById('her').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},1800);
+}
 
 // iOS: unlock audio inside the press itself, so it can play when the hold finishes
 let primed=false;
