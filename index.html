@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Can You Keep a Secret? | Mommy Jing's Golden 50th Birthday</title>
-<meta name="description" content="Mommy Jing's Golden 50th Birthday: a surprise masquerade for Mary Jane Laput. Sunday, 20 December 2026, 4:30 PM Philippine Time, Master Garden Malabon.">
+<meta name="description" content="Mommy Jing's Golden 50th Birthday: a surprise masquerade for Mary Jane Laput. Sunday, 20 December 2026, 4:30 PM, Master Garden Malabon.">
 <meta property="og:title" content="Can You Keep a Secret? | Mommy Jing's Golden 50th Birthday">
 <meta property="og:description" content="A surprise masquerade. 20.12.2026 · 4:30 PM · Master Garden Malabon.">
 <meta property="og:image" content="https://cm9w5wnwdz-alt.github.io/mamijing50/img/mask-feathers.jpg">
@@ -92,6 +92,9 @@ section::after{content:"";position:absolute;inset:0;pointer-events:none;backgrou
 .hold .prog{stroke:var(--gold);stroke-dasharray:402;stroke-dashoffset:402}
 .hold span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);max-width:90px;line-height:1.5}
 #prologue.open .hold{opacity:0;pointer-events:none;transition:opacity .5s}
+.hold.full{animation:pop .45s var(--ease)}
+.hold.full .prog{filter:drop-shadow(0 0 8px rgba(201,162,75,.9))}
+@keyframes pop{50%{transform:scale(1.08)}}
 .skip{position:absolute;z-index:4;right:24px;bottom:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:12px}
 .scrollcue{position:absolute;z-index:4;left:50%;bottom:32px;transform:translateX(-50%);opacity:0;transition:opacity 1s .8s;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory)}
 #prologue.open .scrollcue{opacity:.8}
@@ -303,7 +306,7 @@ section::after{content:"";position:absolute;inset:0;pointer-events:none;backgrou
       <div class="date-big rv d1">20.12.2026</div>
       <div class="day rv d2">Sunday</div>
       <div class="grid rv d2">
-        <div class="cell"><div class="label">Time · Philippine Time</div><div class="val">4:30 PM</div></div>
+        <div class="cell"><div class="label">Time</div><div class="val">4:30 PM</div></div>
         <div class="cell"><div class="label">Theme</div><div class="val">Masquerade</div></div>
         <div class="cell"><div class="label">Venue</div><div class="val">Master Garden Malabon</div></div>
         <div class="cell"><div class="label">Color</div><div class="val">Gold, Emerald &amp; Olive Green</div></div>
@@ -374,7 +377,7 @@ section::after{content:"";position:absolute;inset:0;pointer-events:none;backgrou
     <div><h4>Is it really a surprise?</h4><p>Yes. Please don't mention anything to Mary Jane.</p></div>
     <div><h4>Do I need a mask?</h4><p>Yes, it's a masquerade. Gold, black or green.</p></div>
     <div><h4>Can I bring a plus-one?</h4><p>One seat is reserved for you. Please message the family first.</p></div>
-    <div><h4>What time should I arrive?</h4><p>4:30 PM (Philippine Time).</p></div>
+    <div><h4>What time should I arrive?</h4><p>4:30 PM.</p></div>
     <div><h4>What should I wear?</h4><p>Men: black trousers with a long-sleeve shirt or polo in emerald, olive green or gold. Ladies: a dress in emerald, olive green or gold. Everyone: a mask.</p></div>
     <div><h4>Who are the hosts?</h4><p>Isi Daganta and Lhoi Jakosalem.</p></div>
   </div>
@@ -385,7 +388,7 @@ section::after{content:"";position:absolute;inset:0;pointer-events:none;backgrou
   <div class="ep-in">
     <div class="ep-mask rv"><img src="img/mask-flat.jpg" alt="Gold filigree masquerade mask" loading="lazy"></div>
     <div class="shh rv d1">Shhh.</div>
-    <div class="label ep-date rv d2">20.12.2026 · 4:30 PM (Philippine Time) · Master Garden Malabon</div>
+    <div class="label ep-date rv d2">20.12.2026 · 4:30 PM · Master Garden Malabon</div>
     <div class="foot">With love, the family of Mary Jane</div>
   </div>
 </section>
@@ -438,19 +441,13 @@ function tick(){
   cD.textContent=pad(Math.floor(s/86400));cH.textContent=pad(Math.floor(s%86400/3600));cM.textContent=pad(Math.floor(s%3600/60));cS.textContent=pad(s%60);
 }
 const iv=setInterval(tick,1000);tick();
-try{
-  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
-  if(tz!=='Asia/Manila'){
-    const lt=new Intl.DateTimeFormat(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}).format(target);
-    document.getElementById('countnote').innerHTML=`Until the secret is out. That's <strong>${lt}</strong> your local time.`;
-  }
-}catch(e){}
+
 
 // prologue hold-to-reveal
 const pro=document.getElementById('prologue'), hold=document.getElementById('hold'), prog=document.getElementById('prog');
-const C=402, DUR=1200; let t0=0, raf=0, done=false;
-function step(ts){if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/DUR);prog.style.strokeDashoffset=C*(1-p);if(p>=1)return reveal(true);raf=requestAnimationFrame(step)}
-function start(e){if(done)return;e.preventDefault();t0=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(step)}
+const C=402, DUR=2000; let t0=0, raf=0, done=false;
+function step(ts){if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/DUR);prog.style.strokeDashoffset=C*(1-p);if(p>=1){done=true;hold.classList.add('full');if(navigator.vibrate)navigator.vibrate(30);setTimeout(()=>reveal(true),450);return}raf=requestAnimationFrame(step)}
+function start(e){if(done)return;e.preventDefault();primeAudio();t0=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(step)}
 function stop(){if(done)return;cancelAnimationFrame(raf);prog.style.transition='stroke-dashoffset .4s';prog.style.strokeDashoffset=C;setTimeout(()=>prog.style.transition='',400)}
 function reveal(fromHold){done=true;if(!sbtn.dataset.broken)sbtn.hidden=false;if(fromHold===true)playMusic();pro.classList.add('open');const q=document.getElementById('proQ');q.style.opacity=0;setTimeout(()=>{q.textContent="Then you're invited.";q.style.opacity=1},500)}
 hold.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>hold.addEventListener(ev,stop));
@@ -467,6 +464,10 @@ function setSound(on){sbtn.classList.toggle('on',on);sbtn.setAttribute('aria-pre
 function playMusic(){music.volume=.6;music.play().then(()=>setSound(true)).catch(()=>setSound(false))}
 sbtn.addEventListener('click',()=>{music.paused?playMusic():(music.pause(),setSound(false))});
 music.addEventListener('error',()=>{sbtn.hidden=true;sbtn.dataset.broken=1});
+
+// iOS: unlock audio inside the press itself, so it can play when the hold finishes
+let primed=false;
+function primeAudio(){if(primed||sbtn.dataset.broken)return;primed=true;music.muted=true;const pr=music.play();if(pr)pr.then(()=>{music.pause();music.currentTime=0;music.muted=false}).catch(()=>{music.muted=false;primed=false})}
 
 // reveals + chapters + epilogue
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
