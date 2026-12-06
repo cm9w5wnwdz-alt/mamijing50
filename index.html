@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can You Keep a Secret? | Mamijing's Golden 50th Birthday</title>
+<meta name="description" content="Mamijing's Golden 50th Birthday: a surprise masquerade for Mary Jane Laput. Sunday, 20 December 2026, 4:30 PM Philippine Time, Master Garden Malabon.">
+<meta property="og:title" content="Can You Keep a Secret? | Mamijing's Golden 50th Birthday">
+<meta property="og:description" content="A surprise masquerade. 20.12.2026 · 4:30 PM · Master Garden Malabon.">
+<meta property="og:image" content="img/mask-feathers.jpg">
+<meta name="theme-color" content="#07130E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07130E; --bg2:#0B1F17; --ivory:#EFE8D8; --muted:rgba(239,232,216,.62);
+  --gold:#C9A24B; --gold2:#E3C57A; --emerald:#0E7A4E; --deep:#0B3D2A;
+  --line:rgba(239,232,216,.14);
+  --serif:'Bodoni Moda',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(22px,6vw,96px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ivory);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* grain + vignette */
+body::before{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+section{position:relative;padding:clamp(72px,12vh,140px) var(--pad);overflow:hidden}
+section::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45))}
+.label{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.label.gold{color:var(--gold)}
+.act{position:relative;z-index:2;margin-bottom:clamp(28px,5vh,56px)}
+.display{font-family:var(--serif);font-weight:400;line-height:.92;letter-spacing:-.02em;color:var(--gold)}
+.display em{font-style:italic}
+.gold{color:var(--gold)}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+.imgrv{opacity:0;transform:scale(1.08);transition:opacity 1.4s var(--ease),transform 1.8s var(--ease)}
+.imgrv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv,.imgrv{opacity:1;transform:none;transition:none}body::before{animation:none}html{scroll-behavior:auto}}
+
+/* chapter nav */
+.chapters{position:fixed;z-index:80;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px}
+.chapters a{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:44px;min-height:34px;text-decoration:none;font-size:11px;letter-spacing:.12em;color:rgba(239,232,216,.38);transition:color .4s}
+.chapters a::before{content:"";width:0;height:1px;background:var(--gold);transition:width .5s var(--ease)}
+.chapters a.on{color:var(--gold)}.chapters a.on::before{width:28px}
+@media (max-width:760px){
+  .chapters{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;justify-content:space-around;
+    padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:rgba(7,19,14,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .chapters a{justify-content:center;min-height:44px;font-size:13px}
+  .chapters a::before{display:none}
+  body{padding-bottom:56px}
+}
+
+/* I prologue */
+#prologue{height:100svh;min-height:560px;padding:0;display:grid;place-items:center;background:#000;text-align:center}
+#prologue .bgimg{position:absolute;inset:0;background:url(img/mask-feathers.jpg) center/cover no-repeat;clip-path:ellipse(0% 0% at 50% 50%);transition:clip-path 1.6s var(--ease)}
+#prologue.open .bgimg{clip-path:ellipse(80% 80% at 50% 50%)}
+#prologue .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,var(--bg))}
+.pro-inner{position:relative;z-index:3;padding:0 24px}
+.pro-q{font-family:var(--serif);font-style:italic;font-size:clamp(34px,8vw,72px);line-height:1.05;color:var(--gold);transition:opacity .6s}
+.hold{margin:44px auto 0;position:relative;width:132px;height:132px;display:grid;place-items:center;border-radius:50%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hold svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.hold circle{fill:none;stroke-width:1.5}
+.hold .track{stroke:rgba(239,232,216,.18)}
+.hold .prog{stroke:var(--gold);stroke-dasharray:402;stroke-dashoffset:402}
+.hold span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);max-width:90px;line-height:1.5}
+#prologue.open .hold{opacity:0;pointer-events:none;transition:opacity .5s}
+.skip{position:absolute;z-index:4;right:24px;bottom:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:12px}
+.scrollcue{position:absolute;z-index:4;left:50%;bottom:32px;transform:translateX(-50%);opacity:0;transition:opacity 1s .8s;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory)}
+#prologue.open .scrollcue{opacity:.8}
+#prologue.open .skip{display:none}
+@media (max-width:760px){.skip,.scrollcue{bottom:76px}}
+
+/* II her */
+#her{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding-top:clamp(80px,10vh,120px)}
+.fifty{position:absolute;z-index:0;left:-4vw;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:48vw;line-height:.8;color:rgba(201,162,75,.06);pointer-events:none;letter-spacing:-.05em}
+.her-text{position:relative;z-index:2}
+.her-title{font-size:clamp(52px,9vw,150px)}
+.her-sub{font-family:var(--serif);font-size:clamp(28px,3.6vw,58px);line-height:1;color:var(--gold);margin-top:.15em}
+.her-name{font-family:var(--serif);font-size:clamp(22px,2.2vw,32px);color:var(--ivory);margin-top:28px}
+.rule{width:80px;height:1px;background:var(--gold);margin-top:24px}
+.her-img{position:relative;z-index:1;height:min(86vh,820px);overflow:hidden}
+.her-img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.her-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 30%),linear-gradient(0deg,var(--bg) 0%,transparent 25%)}
+@media (max-width:760px){
+  #her{grid-template-columns:1fr;gap:0;padding-top:0;padding-left:0;padding-right:0}
+  .her-img{height:62svh;order:-1}
+  .her-img::after{background:linear-gradient(0deg,var(--bg) 0%,transparent 45%)}
+  .her-text{padding:0 var(--pad);margin-top:-40px}
+  .her-title{font-size:clamp(44px,13vw,80px)}
+  .her-sub{font-size:clamp(26px,7.4vw,44px)}
+  .fifty{display:none}
+}
+
+/* III night */
+#night{background:var(--bg2)}
+.night-wrap{position:relative;z-index:2;display:grid;grid-template-columns:2fr 1fr;gap:5vw;align-items:start}
+.date-big{font-family:var(--serif);font-size:clamp(56px,10vw,170px);line-height:.9;letter-spacing:-.02em;color:var(--gold)}
+.day{color:var(--muted);margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:40px}
+.cell{padding:26px 22px 26px 0;border-bottom:1px solid var(--line)}
+.cell:nth-child(odd){border-right:1px solid var(--line)}
+.cell:nth-child(even){padding-left:26px}
+.cell.full{grid-column:1/-1;border-right:0;padding-left:0}
+.val{font-family:var(--serif);font-size:clamp(28px,3vw,44px);line-height:1.1;margin-top:10px;color:var(--ivory)}
+.val small{display:block;font-size:.5em;color:var(--muted);margin-top:4px}
+.addr{font-size:17px;margin-top:10px;color:var(--ivory)}
+.maplink{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.4)}
+.night-img{position:sticky;top:12vh;height:72vh;overflow:hidden}
+.night-img img{width:100%;height:100%;object-fit:cover}
+.night-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg2),transparent 30%,transparent 70%,var(--bg2))}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:48px;max-width:640px}
+.count div{text-align:left}
+.count b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.countnote{margin-top:16px;font-size:14px;color:var(--muted)}
+.countnote strong{color:var(--ivory);font-weight:500}
+@media (max-width:760px){
+  .night-wrap{grid-template-columns:1fr}
+  .night-img{display:none}
+  .date-big{font-size:clamp(48px,15vw,90px)}
+  .grid{grid-template-columns:1fr}
+  .cell,.cell:nth-child(even),.cell:nth-child(odd){padding:22px 0;border-right:0}
+  .val{font-size:32px}
+  .count b{font-size:40px}
+  .count div{text-align:center}
+  .countnote{text-align:center}
+}
+
+/* IV the 72 */
+.h2{font-size:clamp(44px,7vw,120px)}
+.lede{max-width:520px;color:var(--muted);margin-top:22px}
+.cards{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,24px);margin-top:clamp(36px,6vh,64px)}
+.card{position:relative;aspect-ratio:4/5;overflow:hidden;text-align:left;border:1px solid transparent;transition:border-color .4s,box-shadow .5s}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.88))}
+.card .ct{position:absolute;z-index:2;left:clamp(14px,1.6vw,24px);right:12px;bottom:clamp(14px,1.6vw,22px)}
+.card .cn{font-family:var(--serif);font-size:clamp(20px,2.2vw,32px);line-height:1.05;color:var(--gold)}
+.card .ch{display:block;margin-top:10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory);opacity:.85}
+.card:hover img,.card:focus-visible img{transform:scale(1.05)}
+.card:hover,.card:focus-visible{border-color:rgba(201,162,75,.6)}
+.card.on{border:2px solid var(--gold);box-shadow:0 0 40px rgba(201,162,75,.35)}
+.list{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.3fr;gap:5vw;margin-top:clamp(40px,6vh,72px);scroll-margin-top:24px}
+.list[hidden]{display:none}
+.list h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.5vw,72px);line-height:1;color:var(--gold)}
+.list ol{list-style:none;columns:2;column-gap:40px;counter-reset:n}
+.list li{counter-increment:n;break-inside:avoid;display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:22px;line-height:1.25;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.list li::before{content:counter(n,decimal-leading-zero);font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--gold);min-width:20px}
+.list li.in{opacity:1;transform:none}
+.wall{position:relative;z-index:2;margin-top:clamp(56px,9vh,100px);font-family:var(--serif);font-size:clamp(20px,1.9vw,28px);line-height:1.6}
+.wall span{color:rgba(239,232,216,.2);transition:color .6s}
+.wall span.lit{color:var(--ivory)}
+.wall i{font-style:normal;color:var(--gold);opacity:.5;margin:0 .45em}
+@media (max-width:760px){
+  .cards{grid-template-columns:1fr 1fr}
+  .card .cn{font-size:20px}
+  .card .ch{font-size:9px;letter-spacing:.14em}
+  .list{grid-template-columns:1fr;gap:20px}
+  .list ol{columns:1}
+  .list li{font-size:19px}
+  .wall{display:none}
+}
+
+/* V dress */
+#dress{padding-left:0;padding-right:0}
+#dress .act,#dress .dhead{padding:0 var(--pad)}
+.dhead{position:relative;z-index:2}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px;max-width:1100px}
+.rules div{border-top:1px solid var(--gold);padding-top:14px}
+.rules p{margin-top:8px;font-size:16px;color:var(--ivory)}
+.bands{position:relative;z-index:2;display:flex;height:78vh;margin-top:clamp(40px,6vh,64px)}
+.band{position:relative;flex:1;overflow:hidden;transition:flex-grow .8s var(--ease)}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75))}
+.band .bt{position:absolute;z-index:2;left:16px;right:16px;bottom:20px}
+.band .bn{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory)}
+.band .br{font-size:14px;color:var(--muted);margin-top:8px;max-height:0;opacity:0;overflow:hidden;transition:opacity .6s,max-height .6s}
+.band.black .bn{color:var(--gold)}
+@media (hover:hover) and (min-width:761px){
+  .band:hover{flex-grow:3.2}
+  .band:hover .br{max-height:120px;opacity:1}
+}
+.swipe{display:none}
+.outfits{position:relative;z-index:2;margin:clamp(48px,8vh,90px) var(--pad) 0}
+.outfits img{width:100%;height:auto}
+.outfits .label{margin-top:14px}
+@media (max-width:760px){
+  .rules{grid-template-columns:1fr 1fr}
+  .bands{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 var(--pad);scrollbar-width:none}
+  .bands::-webkit-scrollbar{display:none}
+  .band{flex:0 0 70vw;height:60svh;scroll-snap-align:center}
+  .band .br{max-height:none;opacity:1}
+  .swipe{display:block;padding:14px var(--pad) 0;font-size:11px;letter-spacing:.2em;color:var(--gold);transition:opacity .6s}
+  .outfits{margin-left:0;margin-right:0}
+  .outfits .label{padding:0 var(--pad)}
+}
+
+/* VI seat */
+#seat{min-height:92svh;display:flex;flex-direction:column;justify-content:center}
+#seat .bok{position:absolute;inset:0;background:url(img/bokeh.jpg) center/cover;mix-blend-mode:screen;opacity:.35}
+.seat-in{position:relative;z-index:2;max-width:780px}
+.seat-t{font-size:clamp(56px,9.5vw,150px)}
+.seat-p{max-width:470px;color:var(--muted);margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:40px;min-height:58px;padding:0 34px;background:var(--gold);color:var(--bg);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:background .4s,transform .4s var(--ease)}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.seat-note{margin-top:14px;font-size:13px;color:var(--muted)}
+@media (max-width:760px){.btn{display:flex;width:100%}}
+
+/* VII fine print */
+#fine{background:var(--bg2)}
+.faq{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:0 6vw;max-width:1100px}
+.faq div{padding:24px 0;border-top:1px solid var(--line)}
+.faq h4{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.faq p{margin-top:10px;font-size:16px;color:var(--ivory)}
+@media (max-width:760px){.faq{grid-template-columns:1fr}}
+
+/* VIII epilogue */
+#epilogue{min-height:100svh;display:grid;place-items:center;text-align:center;background:#000}
+.ep-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.ep-mask{width:min(70vw,520px);aspect-ratio:1;overflow:hidden;clip-path:ellipse(50% 50% at 50% 50%);transition:clip-path 1.6s var(--ease)}
+.ep-mask img{width:100%;height:100%;object-fit:cover}
+#epilogue.close .ep-mask{clip-path:ellipse(50% 0% at 50% 50%)}
+.shh{font-family:var(--serif);font-style:italic;font-size:clamp(84px,18vw,220px);line-height:1;color:var(--gold);margin-top:28px}
+.ep-date{margin-top:18px}
+.foot{margin-top:56px;font-size:12px;letter-spacing:.14em;color:rgba(239,232,216,.35)}
+</style>
+</head>
+<body>
+
+<nav class="chapters" aria-label="Chapters">
+  <a href="#prologue">I</a><a href="#her">II</a><a href="#night">III</a><a href="#the72">IV</a>
+  <a href="#dress">V</a><a href="#seat">VI</a><a href="#fine">VII</a><a href="#epilogue">VIII</a>
+</nav>
+
+<!-- I -->
+<section id="prologue" aria-label="Prologue">
+  <div class="bgimg" role="img" aria-label="Gold masquerade mask with emerald feathers"></div>
+  <div class="pro-inner">
+    <p class="pro-q" id="proQ">Can you keep a secret?</p>
+    <button class="hold" id="hold" aria-label="Press and hold to reveal">
+      <svg viewBox="0 0 132 132"><circle class="track" cx="66" cy="66" r="64"/><circle class="prog" id="prog" cx="66" cy="66" r="64"/></svg>
+      <span id="holdTxt">Press and hold</span>
+    </button>
+  </div>
+  <a class="skip" href="#her" id="skip">Skip</a>
+  <div class="scrollcue">Scroll ↓</div>
+</section>
+
+<!-- II -->
+<section id="her" aria-label="Her">
+  <div class="fifty" aria-hidden="true">50</div>
+  <div class="her-text">
+    <div class="act label gold rv">II — Her</div>
+    <div class="label rv">For our</div>
+    <h1 class="display her-title rv d1"><em>Mamijing's</em></h1>
+    <div class="her-sub rv d2">Golden 50th Birthday</div>
+    <div class="her-name rv d3">Mary Jane Laput</div>
+    <div class="rule rv d3"></div>
+  </div>
+  <div class="her-img imgrv"><img src="img/portrait.jpg" alt="Mary Jane Laput in an emerald velvet gown"></div>
+</section>
+
+<!-- III -->
+<section id="night" aria-label="The Night">
+  <div class="act label gold rv">III — The Night</div>
+  <div class="night-wrap">
+    <div>
+      <div class="label rv">Date</div>
+      <div class="date-big rv d1">20.12.2026</div>
+      <div class="day rv d2">Sunday</div>
+      <div class="grid rv d2">
+        <div class="cell"><div class="label">Time · Philippine Time</div><div class="val">4:30 PM</div></div>
+        <div class="cell"><div class="label">Theme</div><div class="val">Masquerade</div></div>
+        <div class="cell"><div class="label">Venue</div><div class="val">Master Garden Malabon</div></div>
+        <div class="cell"><div class="label">Color</div><div class="val">Gold &amp; Green</div></div>
+        <div class="cell full"><div class="label">Hosted by</div><div class="val">Isi Daganta <span class="gold">&amp;</span><br>Lhoi Jakosalem</div></div>
+        <div class="cell full"><div class="label">Address</div>
+          <div class="addr">1 Gen. Luna St., San Agustin, Malabon City</div>
+          <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Master+Garden+Malabon+1+Gen+Luna+St+San+Agustin+Malabon+City">Open in Maps ↗</a>
+        </div>
+      </div>
+      <div class="count rv" aria-live="off">
+        <div><b id="cD">00</b><span>DAYS</span></div><div><b id="cH">00</b><span>HRS</span></div>
+        <div><b id="cM">00</b><span>MIN</span></div><div><b id="cS">00</b><span>SEC</span></div>
+      </div>
+      <p class="countnote rv" id="countnote">Until the secret is out.</p>
+    </div>
+    <div class="night-img imgrv"><img src="img/mask-flat.jpg" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- IV -->
+<section id="the72" aria-label="The 72">
+  <div class="act label gold rv">IV — The 72</div>
+  <h2 class="display h2 rv d1">Seventy-two people<br><em>who love her.</em></h2>
+  <p class="lede rv d2">Four traditions, eighteen people each. Tap one to see who's honoring her.</p>
+  <div class="cards" id="cards"></div>
+  <div class="list" id="list" hidden><div><div class="label gold" id="listLbl"></div><h3 id="listTitle"></h3></div><ol id="listOl"></ol></div>
+  <div class="wall" id="wall" aria-hidden="true"></div>
+</section>
+
+<!-- V -->
+<section id="dress" aria-label="Dress code">
+  <div class="act label gold rv">V — The Dress</div>
+  <div class="dhead">
+    <h2 class="display h2 rv d1">Dress code<br><em>Emerald, and a mask.</em></h2>
+    <div class="rules rv d2">
+      <div><div class="label gold">Pants</div><p>Black only, for every guest in trousers.</p></div>
+      <div><div class="label gold">Tops</div><p>Long-sleeve shirts or polos in the palette.</p></div>
+      <div><div class="label gold">Ladies</div><p>Green dresses in the palette.</p></div>
+      <div><div class="label gold">Everyone</div><p>A masquerade mask: gold, black or green.</p></div>
+    </div>
+  </div>
+  <div class="swipe" id="swipe">SWIPE →</div>
+  <div class="bands" id="bands"></div>
+  <figure class="outfits imgrv"><img src="img/outfits.jpg" alt="Illustration of guests in black trousers, green tops and green dresses, wearing gold masks" loading="lazy"><figcaption class="label">For reference</figcaption></figure>
+</section>
+
+<!-- VI -->
+<section id="seat" aria-label="RSVP">
+  <div class="bok" aria-hidden="true"></div>
+  <div class="seat-in">
+    <div class="act label gold rv">VI — Your Seat</div>
+    <h2 class="display seat-t rv d1">One seat<br><em>is reserved<br>for you.</em></h2>
+    <p class="seat-p rv d2">We would be enlightened to know that you will be there. The favor of your reply is requested.</p>
+    <a class="btn rv d3" id="rsvp" href="https://m.me/" target="_blank" rel="noopener">Reply on Messenger →</a>
+    <p class="seat-note rv d3">Or reach the family on Facebook.</p>
+  </div>
+</section>
+
+<!-- VII -->
+<section id="fine" aria-label="Fine print">
+  <div class="act label gold rv">VII — Fine Print</div>
+  <div class="faq rv d1">
+    <div><h4>Is it really a surprise?</h4><p>Yes. Please don't mention anything to Mary Jane.</p></div>
+    <div><h4>Do I need a mask?</h4><p>Yes, it's a masquerade. Gold, black or green.</p></div>
+    <div><h4>Can I bring a plus-one?</h4><p>One seat is reserved for you. Please message the family first.</p></div>
+    <div><h4>What time should I arrive?</h4><p>Please arrive before 4:30 PM (Philippine Time), before the guest of honor.</p></div>
+    <div><h4>What should I wear?</h4><p>Black pants, a long-sleeve shirt or polo in green, or a green dress. Plus your mask.</p></div>
+    <div><h4>Who are the hosts?</h4><p>Isi Daganta and Lhoi Jakosalem.</p></div>
+  </div>
+</section>
+
+<!-- VIII -->
+<section id="epilogue" aria-label="Epilogue">
+  <div class="ep-in">
+    <div class="ep-mask rv"><img src="img/mask-flat.jpg" alt="Gold filigree masquerade mask" loading="lazy"></div>
+    <div class="shh rv d1">Shhh.</div>
+    <div class="label ep-date rv d2">20.12.2026 · 4:30 PM (Philippine Time) · Master Garden Malabon</div>
+    <div class="foot">With love, the family of Mary Jane</div>
+  </div>
+</section>
+
+<script>
+const T = {
+  "18 Emerald Roses":{img:"rose",n:["Terrence Bryant Laput","Safe Wael Al Abdali","Mohammed Al Abdali","Yousef Al Abdali","Dwayne Lumagbas","Franchie Tayde","Telong Jakosalem","Ronnie Jakosalem","Roy Jakosalem","Bryce Reyes","Bryan Reyes","Art Laput","Dennise Cawaling","Wendell Ariz","Marvin Principe","Dan Patrick Lumagbas","Romeo Lumagbas Jr.","Richard Laput"]},
+  "18 Emerald Candles":{img:"candle",n:["Rosemarie Lumagbas","Greta Adelan","Liezel Adelan","Sharmagne Mae Ariz","Hannah Kaye Lumagbas","Mary Chloe Lumagbas","Lyra Lumagbas","Claudine Belarmino","Elmera Al Abdali","Annalou Retonio","Cristina Reyes","Alicia Laput","Rona Soliot","Eva Jakosalem","Roycie Jakosalem","Evilyn Lumbre","Pia Jinri Laput","Margie Al Abdali"]},
+  "18 Wines":{img:"wine",n:["Gelecayaron Arguelles","Nelgin Bacolod","Janet Cerbito","Jonalyn Garin","Molly Licuanan","Rachelle Aquino","Arnold Galdo","Bonna Jane Mien Garcia","Sheryl Radaza","Criselda J. Ariz","Anchelle Cabanban","Mary Cawaling","Daisy Laput","Isi Daganta","Lhoi Jakosalem","Nanang Mona Narvaja","Annalyn Narvaja","Annamorine Narvaja"]},
+  "18 Bills":{img:"bills",n:["Dhang Bautista","Jessieto Abener","Josephine Isudra","Myrna Clarinal","Carrisandrea Brinas","Theresa Albay","Jennet Ganotisi","Aurora Alvarez","Marivic Obrero","Ronilo Ofaga","Donna Reyes","Susan Reyes","Marselle Espejo","Theresa Albay","Jenelyn Abalajen","Raquel Lampasa","Leah Tagabe","Cristina Yrigan"]}
+};
+const FAB = [["Pale Sage","fabric-1-pale-sage","Tops or dresses in pale sage."],["Light Olive","fabric-2-light-olive","Tops or dresses in light olive."],["Olive","fabric-3-olive","Tops or dresses in olive."],["Muted Emerald","fabric-4-muted-emerald","Tops or dresses in muted emerald."],["Emerald","fabric-5-emerald","Tops or dresses in emerald."],["Dark Forest","fabric-6-dark-forest","Tops or dresses in dark forest green."],["Black","fabric-7-black","Pants: black only. Gentlemen's suit jackets and coats: black."]];
+
+// cards, list, wall
+const cards=document.getElementById('cards'), wall=document.getElementById('wall'), list=document.getElementById('list'), ol=document.getElementById('listOl');
+Object.entries(T).forEach(([name,t],i)=>{
+  const [a,...b]=name.split(' ');
+  const el=document.createElement('button');
+  el.className='card rv'+(i?' d'+Math.min(i,3):'');
+  el.innerHTML=`<img src="img/${t.img}.jpg" alt="" loading="lazy"><div class="ct"><div class="cn">${a} ${b.slice(0,-1).join(' ')}${b.length>1?'<br>':' '}${b[b.length-1]}</div><span class="ch">Tap to see the 18 →</span></div>`;
+  el.onclick=()=>pick(name,el);
+  cards.appendChild(el);
+  t.n.forEach(n=>{const s=document.createElement('span');s.textContent=n;s.dataset.t=name;wall.appendChild(s);wall.appendChild(Object.assign(document.createElement('i'),{textContent:'·'}));});
+});
+wall.lastChild.remove();
+function pick(name,el){
+  document.querySelectorAll('.card').forEach(c=>{c.classList.remove('on');c.querySelector('.ch').textContent='Tap to see the 18 →'});
+  el.classList.add('on'); el.querySelector('.ch').textContent='Showing ↓';
+  document.getElementById('listLbl').textContent='The eighteen';
+  document.getElementById('listTitle').textContent=name;
+  ol.innerHTML=T[name].n.map(n=>`<li>${n}</li>`).join('');
+  list.hidden=false;
+  [...ol.children].forEach((li,i)=>setTimeout(()=>li.classList.add('in'),40+i*35));
+  wall.querySelectorAll('span').forEach(s=>s.classList.toggle('lit',s.dataset.t===name));
+  list.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+
+// bands
+const bands=document.getElementById('bands');
+FAB.forEach(([n,f,r])=>{const d=document.createElement('div');d.className='band'+(n==='Black'?' black':'');d.innerHTML=`<img src="img/${f}.jpg" alt="" loading="lazy"><div class="bt"><div class="bn">${n}</div><p class="br">${r}</p></div>`;bands.appendChild(d)});
+bands.addEventListener('scroll',()=>{document.getElementById('swipe').style.opacity=0},{once:true,passive:true});
+
+// countdown (Philippine Time, UTC+8)
+const target=new Date('2026-12-20T16:30:00+08:00');
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  let d=Math.max(0,target-Date.now());
+  if(d===0){document.querySelector('.count').innerHTML='<div style="grid-column:1/-1"><b>The secret is out.</b></div>';clearInterval(iv);return}
+  const s=Math.floor(d/1000);
+  cD.textContent=pad(Math.floor(s/86400));cH.textContent=pad(Math.floor(s%86400/3600));cM.textContent=pad(Math.floor(s%3600/60));cS.textContent=pad(s%60);
+}
+const iv=setInterval(tick,1000);tick();
+try{
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if(tz!=='Asia/Manila'){
+    const lt=new Intl.DateTimeFormat(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}).format(target);
+    document.getElementById('countnote').innerHTML=`Until the secret is out. That's <strong>${lt}</strong> your local time.`;
+  }
+}catch(e){}
+
+// prologue hold-to-reveal
+const pro=document.getElementById('prologue'), hold=document.getElementById('hold'), prog=document.getElementById('prog');
+const C=402, DUR=1200; let t0=0, raf=0, done=false;
+function step(ts){if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/DUR);prog.style.strokeDashoffset=C*(1-p);if(p>=1)return reveal();raf=requestAnimationFrame(step)}
+function start(e){if(done)return;e.preventDefault();t0=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(step)}
+function stop(){if(done)return;cancelAnimationFrame(raf);prog.style.transition='stroke-dashoffset .4s';prog.style.strokeDashoffset=C;setTimeout(()=>prog.style.transition='',400)}
+function reveal(){done=true;pro.classList.add('open');const q=document.getElementById('proQ');q.style.opacity=0;setTimeout(()=>{q.textContent="Then you're invited.";q.style.opacity=1},500)}
+hold.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>hold.addEventListener(ev,stop));
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});
+hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+document.getElementById('skip').addEventListener('click',reveal);
+const mtxt=matchMedia('(hover: hover) and (pointer: fine)').matches?'Click and hold':'Press and hold';
+document.getElementById('holdTxt').textContent=mtxt;
+
+// reveals + chapters + epilogue
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.imgrv').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('.chapters a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(s=>so.observe(s));
+const ep=document.getElementById('epilogue');
+addEventListener('scroll',()=>{const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-4;ep.classList.toggle('close',atEnd)},{passive:true});
+</script>
+</body>
+</html>
