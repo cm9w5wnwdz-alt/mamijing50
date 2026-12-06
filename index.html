@@ -11,6 +11,10 @@
 <meta property="og:url" content="https://cm9w5wnwdz-alt.github.io/mamijing50/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07130E">
+<script>
+  (function(){var end=new Date('2026-12-21T06:00:00+08:00').getTime();
+  if(Date.now()>=end||/[?&]thanks\b/.test(location.search))document.documentElement.classList.add('thanks');})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -82,6 +86,21 @@ section::after{content:"";position:absolute;inset:0;pointer-events:none;backgrou
 html.locked,body.locked{overflow:hidden;height:100%}
 .locked .chapters{opacity:0;pointer-events:none}
 .chapters{transition:opacity .8s}
+/* thank-you mode (the morning after) */
+#thanks{display:none}
+html.thanks body>*:not(#thanks):not(script){display:none!important}
+html.thanks,html.thanks body{overflow:auto!important;height:auto!important;padding-bottom:0}
+html.thanks #thanks{display:grid;place-items:center;min-height:100svh;text-align:center;background:#000;padding:48px 24px}
+#thanks .tbg{position:absolute;inset:0;background:url(img/mask-feathers.jpg) center/cover no-repeat;opacity:.55}
+#thanks .tbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.35),#000 75%)}
+#thanks .tin{position:relative;z-index:2;max-width:760px}
+#thanks .tt{font-family:var(--serif);font-weight:400;font-size:clamp(52px,11vw,150px);line-height:.95;color:var(--gold);letter-spacing:-.02em}
+#thanks .tt em{font-style:italic}
+#thanks .tp{margin:28px auto 0;max-width:460px;color:var(--ivory);opacity:.85}
+#thanks .tl{margin-top:36px}
+#thanks .tin>*{opacity:0;transform:translateY(20px);animation:tin 1.4s var(--ease) forwards}
+#thanks .tin>*:nth-child(2){animation-delay:.3s}#thanks .tin>*:nth-child(3){animation-delay:.6s}#thanks .tin>*:nth-child(4){animation-delay:.9s}
+@keyframes tin{to{opacity:1;transform:none}}
 /* I prologue */
 #prologue{height:100svh;min-height:320px;padding:0;display:grid;place-items:center;background:#000;text-align:center}
 #prologue .bgimg{position:absolute;inset:0;background:url(img/mask-feathers.jpg) center/cover no-repeat;clip-path:ellipse(0% 0% at 50% 50%);transition:clip-path 1.6s var(--ease)}
@@ -265,6 +284,16 @@ html.locked,body.locked{overflow:hidden;height:100%}
 </style>
 </head>
 <body class="locked">
+
+<section id="thanks" aria-label="Thank you">
+  <div class="tbg" aria-hidden="true"></div>
+  <div class="tin">
+    <div class="label gold">Mommy Jing's Golden 50th Birthday</div>
+    <h1 class="tt">Thank you<br><em>for coming.</em></h1>
+    <p class="tp">Thank you for keeping the secret and for making the night unforgettable for Mary Jane.</p>
+    <div class="label tl">20.12.2026 · Master Garden Malabon<br><br>With love, the family of Mary Jane</div>
+  </div>
+</section>
 
 <audio id="music" src="music.m4a" loop preload="auto"></audio>
 <button class="sound" id="sound" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sound off</span></button>
@@ -472,7 +501,7 @@ music.addEventListener('error',()=>{sbtn.hidden=true;sbtn.dataset.broken=1});
 
 // always start at the top; after opening, glide to the first page
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-document.documentElement.classList.add('locked');scrollTo(0,0);
+if(!document.documentElement.classList.contains('thanks')){document.documentElement.classList.add('locked');scrollTo(0,0)}else{document.body.classList.remove('locked')}
 addEventListener('load',()=>scrollTo(0,0));
 function unlockAndGo(){
   setTimeout(()=>{document.body.classList.remove('locked');document.documentElement.classList.remove('locked');
